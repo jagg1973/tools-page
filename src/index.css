@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .desktop-nav-link {
+    position: relative;
+    padding-bottom: 0.25rem;
+  }
+
+  .desktop-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #dd9933;
+    transition: width 0.3s ease-in-out;
+  }
+
+  .desktop-nav-link:hover::after {
+    width: 100%;
+  }
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
